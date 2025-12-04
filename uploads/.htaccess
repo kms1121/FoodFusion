@@ -1,0 +1,16 @@
+# Disable PHP and other script execution inside uploads/
+<FilesMatch "\.(php|php[0-9]|phtml|pl|py|jsp|asp|sh|cgi)$">
+  Deny from all
+</FilesMatch>
+
+# Prevent directory browsing (no one can list files)
+Options -Indexes
+
+# Allow only safe file types (images, pdf, etc.)
+<FilesMatch "\.(jpg|jpeg|png|gif|webp|pdf|docx?|xlsx?|txt)$">
+  Order Allow,Deny
+  Allow from all
+</FilesMatch>
+
+# Force download for certain files instead of execution
+AddType application/octet-stream .exe .bat .sh .bin
